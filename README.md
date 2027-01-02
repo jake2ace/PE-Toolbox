@@ -13,7 +13,7 @@
 | 阶段 | 模块 | 核心内容 | 状态 | 笔记 |
 |---|---|---|---|---|
 | 0 | `tools/pe_common.py` | 小端整数读写（`struct`）、页/文件对齐 `align_up`、RVA <-> File Offset 双向换算与边界处理 | ✅ 已完成 | [中文](docs/stage0-pe-rva-file-offset-zh.md) / [EN](docs/stage0-pe-rva-file-offset-en.md) |
-| 1 | `tools/triage.py` | PE 快速体检：节权限与熵值、TLS 回调、Overlay 与签名区分、节缝隙、可疑导入组合 | 🚧 计划中 | — |
+| 1 | `tools/triage.py` | PE 快速体检：基础信息、节权限与熵、TLS 回调、Overlay 签名排重、节缝隙、全节区内嵌 PE 抠出、资源 3 层树、可疑导入组合 | ✅ 已完成 | [中文](docs/stage1-pe-triage-zh.md) / [EN](docs/stage1-pe-triage-en.md) |
 | 2 | `tools/sigscan.py` | 通配特征码搜索（朴素 + 正则前瞻重叠匹配）、相对地址解析（`capstone`） | 🚧 计划中 | — |
 | 3 | `tools/apihash.py` | 常见 API 哈希（FNV-1a 等）导出表反查与变体枚举 | 🚧 计划中 | — |
 | 4 | `tools/fixdump.py` | 内存 Dump 节表、基址与导入表修复 | 🚧 计划中 | — |
@@ -32,6 +32,10 @@ pip install -r requirements.txt
 # 运行基础自测（不传参数测读写与对齐；传入任意本地 PE 文件额外测双向地址换算）
 python tools/pe_common.py
 python tools/pe_common.py /path/to/sample.exe
+
+# 对 PE 文件做快速静态体检（-i 展开全部导入函数，--out 导出可疑缝隙/高熵资源/内嵌 PE）
+python tools/triage.py /path/to/sample.exe
+python tools/triage.py /path/to/sample.exe -i --out dumps/
 ```
 
 ## 仓库说明
